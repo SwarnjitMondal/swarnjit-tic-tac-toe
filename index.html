@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tic Tac Toe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1><span class="x">Tic</span> Tac <span class="o">Toe</span></h1>
+    <div class="tools">
+      <button class="icon" id="wardBtn" aria-label="Rewards" title="Rewards">🎁</button>
+      <button class="icon" id="set" aria-label="Settings" title="Settings">⚙️</button>
+      <button class="icon" id="theme" aria-label="Switch to dark mode" title="Light / dark">🌙</button>
+      <button class="icon" id="snd" aria-label="Sound on" title="Sound">🔊</button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="logo" id="logo" aria-hidden="true"></div>
+    <p>Beat the bot, climb the levels, or challenge a friend.</p>
+    <button class="btn main play" id="playBtn">▶ Play</button>
+  </section>
+
+  <section class="menu" id="menu" hidden>
+    <h2>Choose a mode</h2>
+    <div class="modes">
+      <button class="mode" data-m="bot"><span class="ic">🤖</span><b>Vs Bot</b><small>Easy to Unbeatable</small></button>
+      <button class="mode" data-m="pvp"><span class="ic">👥</span><b>2 Players</b><small>Pass and play</small></button>
+      <button class="mode wide" data-m="level"><span class="ic">🏆</span><b>Levels</b><small>10 bots to beat, win rewards</small></button>
+      <button class="mode" data-m="bigbot"><span class="ic">🔲</span><b>Big Board</b><small>5x5, 4 in a row, vs bot</small></button>
+      <button class="mode" data-m="bigpvp"><span class="ic">🧩</span><b>Big 2 Players</b><small>5x5 with a friend</small></button>
+    </div>
+    <button class="link" id="homeBtn">‹ Back</button>
+  </section>
+
+  <div id="game" hidden>
+  <section class="panel" aria-label="Game settings">
+    <div class="row" hidden><span>Mode</span>
+      <div class="seg" data-k="mode">
+        <button data-v="bot" aria-pressed="true">Vs bot</button>
+        <button data-v="pvp" aria-pressed="false">2 players</button>
+        <button data-v="level" aria-pressed="false">Levels</button>
+      </div></div>
+    <div id="botOpts">
+      <div class="row"><span>Level</span>
+        <div class="seg" data-k="diff">
+          <button data-v="easy" aria-pressed="false">Easy</button>
+          <button data-v="medium" aria-pressed="false">Medium</button>
+          <button data-v="hard" aria-pressed="true">Hard</button>
+          <button data-v="max" aria-pressed="false">Unbeatable</button>
+        </div></div>
+      <div class="row"><span>You play</span>
+        <div class="seg" data-k="me">
+          <button data-v="X" aria-pressed="true">X</button>
+          <button data-v="O" aria-pressed="false">O</button>
+        </div></div>
+    </div>
+    <div id="levelOpts" hidden>
+      <div class="levels" id="levels"></div>
+      <div class="lvlinfo" id="lvlInfo"></div>
+    </div>
+  </section>
+
+  <div class="score" aria-live="polite">
+    <div class="sx" id="sX"><b>0</b><small id="lX">You</small></div>
+    <div id="sD"><b>0</b><small>Draws</small></div>
+    <div class="so" id="sO"><b>0</b><small id="lO">Bot</small></div>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <div class="lvlinfo" id="note"></div>
+
+  <div class="boardwrap">
+    <div class="board" id="board"></div>
+    <svg class="over" id="over" viewBox="0 0 300 300" aria-hidden="true"></svg>
+  </div>
+
+  <div class="actions">
+    <button class="btn main" id="next">New round</button>
+    <button class="btn" id="reset">Reset scores</button>
+    <button class="btn" id="menuBtn">Modes</button>
+  </div>
+  </div>
+</main>
+
+<div class="modal" id="ward" hidden>
+  <div class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="wt">
+    <h2 id="wt">Rewards</h2>
+    <p class="hint">Beat levels to unlock new themes and new X and O pieces.</p>
+    <div><h3>Themes</h3><div class="cards" id="themeList"></div></div>
+    <div><h3>Pieces</h3><div class="cards" id="packList"></div></div>
+    <button class="btn main" id="closeWard">Done</button>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Settings</h2>
+    <div><label for="vol">Volume</label>
+      <div class="vrow"><input type="range" id="vol" min="0" max="100" step="1"><output id="volOut" for="vol">70%</output></div></div>
+    <div><label for="code">Enter a code</label>
+      <div class="vrow"><input class="field" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type code"><button class="btn" id="redeem" style="flex:0 0 auto">Apply</button></div>
+      <div id="codeMsg" aria-live="polite"></div></div>
+    <button class="link" id="resetProg">Reset level progress</button>
+    <button class="btn main" id="closeSet">Done</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
